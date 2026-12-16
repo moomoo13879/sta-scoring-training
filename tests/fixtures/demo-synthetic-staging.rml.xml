@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SYNTHETIC test file in the shape of a Sleepware G3 .rml. No patient data. -->
+<PatientStudy>
+  <ScoringData>
+    <StagingData>
+      <UserStaging>
+        <NeuroAdultAASMStaging>
+          <Stage Type="Wake" Start="0" />
+          <Stage Type="NonREM1" Start="300" />
+          <Stage Type="Wake" Start="390" />
+          <Stage Type="NonREM3" Start="420" />
+          <Stage Type="NonREM2" Start="450" />
+          <Stage Type="NonREM3" Start="1200" />
+          <Stage Type="NonREM2" Start="1230" />
+          <Stage Type="NonREM3" Start="1320" />
+          <Stage Type="NonREM2" Start="1800" />
+          <Stage Type="NonREM3" Start="1860" />
+          <Stage Type="NonREM2" Start="1920" />
+          <Stage Type="NonREM1" Start="2400" />
+          <Stage Type="REM" Start="2430" />
+          <Stage Type="Wake" Start="2820" />
+          <Stage Type="NonREM1" Start="2880" />
+          <Stage Type="NonREM2" Start="2970" />
+          <Stage Type="Wake" Start="3480" />
+        </NeuroAdultAASMStaging>
+      </UserStaging>
+    </StagingData>
+  </ScoringData>
+</PatientStudy>

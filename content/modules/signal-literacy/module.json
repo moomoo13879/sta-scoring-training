@@ -1,0 +1,21 @@
+{
+  "slug": "signal-literacy",
+  "title": "Signal literacy: reading a sleep study trace",
+  "level": "foundation",
+  "status": "draft",
+  "description": "The basic language of sleep study signals: what amplitude and frequency mean, why studies are scored in 30-second epochs, and what filters do to a trace.",
+  "objectives": [
+    "Explain amplitude and frequency, and the units they are measured in.",
+    "Work out how many 30-second epochs a recording contains.",
+    "Name the main EEG frequency ranges used in sleep scoring.",
+    "Describe what the low-frequency, high-frequency and notch filters remove."
+  ],
+  "lessons": [
+    { "slug": "amplitude-frequency-epochs", "title": "Amplitude, frequency and epochs" }
+  ],
+  "quiz": "signal-basics-check",
+  "references": [
+    "American Academy of Sleep Medicine. The AASM Manual for the Scoring of Sleep and Associated Events, current version. (Paraphrased; not reproduced.)",
+    "Medicare Benefits Schedule item 12250 (verify against the current MBS before publishing)."
+  ]
+}

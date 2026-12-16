@@ -1,0 +1,203 @@
+{
+  "slug": "drill-85069",
+  "title": "Staging drill: epochs from study 85069",
+  "kind": "epoch_drill",
+  "status": "published",
+  "synthetic": false,
+  "description": "Stage 37 single epochs from training study 85069, mixed so that similar stages are practised side by side.",
+  "instructions": [
+    "Look at each 30-second epoch and choose the stage you would score.",
+    "Signals shown: C3-A2, C4-A1, left and right EOG, chin EMG. Display filters 0.3 to 35 Hz (EEG, EOG) and 10 to 100 Hz (EMG), 50 Hz notch.",
+    "Submit at the end to see which epochs you missed and why."
+  ],
+  "studyLabel": "training study 85069",
+  "keySource": "STA reference scoring of study 85069 by one scorer. It will be replaced by the concordance consensus key.",
+  "passAgreementPercent": 80,
+  "items": [
+    {
+      "image": "item-001.png",
+      "epoch": 454,
+      "answer": "N3"
+    },
+    {
+      "image": "item-002.png",
+      "epoch": 295,
+      "answer": "W"
+    },
+    {
+      "image": "item-003.png",
+      "epoch": 761,
+      "answer": "R"
+    },
+    {
+      "image": "item-004.png",
+      "epoch": 305,
+      "answer": "W"
+    },
+    {
+      "image": "item-005.png",
+      "epoch": 495,
+      "answer": "N3"
+    },
+    {
+      "image": "item-006.png",
+      "epoch": 778,
+      "answer": "W"
+    },
+    {
+      "image": "item-007.png",
+      "epoch": 920,
+      "answer": "N2"
+    },
+    {
+      "image": "item-008.png",
+      "epoch": 782,
+      "answer": "N1"
+    },
+    {
+      "image": "item-009.png",
+      "epoch": 455,
+      "answer": "N3"
+    },
+    {
+      "image": "item-010.png",
+      "epoch": 434,
+      "answer": "N3"
+    },
+    {
+      "image": "item-011.png",
+      "epoch": 314,
+      "answer": "N1"
+    },
+    {
+      "image": "item-012.png",
+      "epoch": 911,
+      "answer": "N2"
+    },
+    {
+      "image": "item-013.png",
+      "epoch": 391,
+      "answer": "N1"
+    },
+    {
+      "image": "item-014.png",
+      "epoch": 931,
+      "answer": "N2"
+    },
+    {
+      "image": "item-015.png",
+      "epoch": 637,
+      "answer": "N2"
+    },
+    {
+      "image": "item-016.png",
+      "epoch": 591,
+      "answer": "R"
+    },
+    {
+      "image": "item-017.png",
+      "epoch": 446,
+      "answer": "N2"
+    },
+    {
+      "image": "item-018.png",
+      "epoch": 700,
+      "answer": "N3"
+    },
+    {
+      "image": "item-019.png",
+      "epoch": 1029,
+      "answer": "R"
+    },
+    {
+      "image": "item-020.png",
+      "epoch": 642,
+      "answer": "N2"
+    },
+    {
+      "image": "item-021.png",
+      "epoch": 304,
+      "answer": "W"
+    },
+    {
+      "image": "item-022.png",
+      "epoch": 914,
+      "answer": "N2"
+    },
+    {
+      "image": "item-023.png",
+      "epoch": 1041,
+      "answer": "W"
+    },
+    {
+      "image": "item-024.png",
+      "epoch": 1016,
+      "answer": "R"
+    },
+    {
+      "image": "item-025.png",
+      "epoch": 741,
+      "answer": "N1"
+    },
+    {
+      "image": "item-026.png",
+      "epoch": 698,
+      "answer": "N3"
+    },
+    {
+      "image": "item-027.png",
+      "epoch": 462,
+      "answer": "N3"
+    },
+    {
+      "image": "item-028.png",
+      "epoch": 582,
+      "answer": "R"
+    },
+    {
+      "image": "item-029.png",
+      "epoch": 311,
+      "answer": "W"
+    },
+    {
+      "image": "item-030.png",
+      "epoch": 310,
+      "answer": "W"
+    },
+    {
+      "image": "item-031.png",
+      "epoch": 594,
+      "answer": "R"
+    },
+    {
+      "image": "item-032.png",
+      "epoch": 966,
+      "answer": "N1"
+    },
+    {
+      "image": "item-033.png",
+      "epoch": 432,
+      "answer": "N3"
+    },
+    {
+      "image": "item-034.png",
+      "epoch": 1040,
+      "answer": "W"
+    },
+    {
+      "image": "item-035.png",
+      "epoch": 938,
+      "answer": "N2"
+    },
+    {
+      "image": "item-036.png",
+      "epoch": 368,
+      "answer": "R"
+    },
+    {
+      "image": "item-037.png",
+      "epoch": 992,
+      "answer": "R"
+    }
+  ]
+}

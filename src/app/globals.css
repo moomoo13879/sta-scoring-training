@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f8fa;
+  --foreground: #1b2230;
+  --brand: #1d4e89;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Lesson text rendered from Markdown */
+.lesson h2 { font-size: 1.25rem; font-weight: 600; margin: 1.75rem 0 0.5rem; }
+.lesson p { margin: 0.75rem 0; line-height: 1.65; }
+.lesson ul, .lesson ol { margin: 0.75rem 0 0.75rem 1.5rem; line-height: 1.6; }
+.lesson ul { list-style: disc; }
+.lesson ol { list-style: decimal; }
+.lesson table { border-collapse: collapse; margin: 1rem 0; width: 100%; font-size: 0.95rem; }
+.lesson th, .lesson td { border: 1px solid #d5dae3; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+.lesson th { background: #eef1f6; }
+.lesson blockquote { border-left: 4px solid #d99a00; background: #fff8e6; padding: 0.5rem 1rem; margin: 1rem 0; }
+.lesson strong { font-weight: 600; }

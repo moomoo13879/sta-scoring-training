@@ -1,0 +1,105 @@
+{
+  "slug": "signal-basics-check",
+  "title": "Signal basics: knowledge check",
+  "passMark": 80,
+  "questions": [
+    {
+      "id": "epoch-length",
+      "type": "single",
+      "prompt": "How long is one epoch when staging sleep?",
+      "choices": [
+        { "id": "a", "text": "10 seconds" },
+        { "id": "b", "text": "30 seconds" },
+        { "id": "c", "text": "60 seconds" },
+        { "id": "d", "text": "5 minutes" }
+      ],
+      "correct": "b",
+      "explanation": "Sleep stages are scored in 30-second epochs, and each epoch receives one stage."
+    },
+    {
+      "id": "epochs-8h",
+      "type": "single",
+      "prompt": "How many 30-second epochs are in an 8-hour recording?",
+      "choices": [
+        { "id": "a", "text": "480" },
+        { "id": "b", "text": "960" },
+        { "id": "c", "text": "1,440" },
+        { "id": "d", "text": "2,880" }
+      ],
+      "correct": "b",
+      "explanation": "8 hours × 60 minutes × 2 epochs per minute = 960 epochs."
+    },
+    {
+      "id": "ten-hz",
+      "type": "single",
+      "prompt": "An EEG wave repeats 10 times in one second. Which description fits?",
+      "choices": [
+        { "id": "a", "text": "1 Hz, slow-wave range" },
+        { "id": "b", "text": "10 Hz, alpha range" },
+        { "id": "c", "text": "10 Hz, theta range" },
+        { "id": "d", "text": "100 Hz, beta range" }
+      ],
+      "correct": "b",
+      "explanation": "Ten cycles per second is 10 Hz, which falls in the alpha range (about 8 to 13 Hz)."
+    },
+    {
+      "id": "amplitude-unit",
+      "type": "single",
+      "prompt": "Which unit is used for EEG amplitude?",
+      "choices": [
+        { "id": "a", "text": "Hertz (Hz)" },
+        { "id": "b", "text": "Millivolts per second" },
+        { "id": "c", "text": "Microvolts (µV)" },
+        { "id": "d", "text": "Seconds" }
+      ],
+      "correct": "c",
+      "explanation": "EEG amplitude is tiny and is measured in microvolts. Hertz measures frequency, not amplitude."
+    },
+    {
+      "id": "mains",
+      "type": "single",
+      "prompt": "The notch filter on an Australian recording removes interference at which frequency?",
+      "choices": [
+        { "id": "a", "text": "35 Hz" },
+        { "id": "b", "text": "50 Hz" },
+        { "id": "c", "text": "60 Hz" },
+        { "id": "d", "text": "256 Hz" }
+      ],
+      "correct": "b",
+      "explanation": "Mains power in Australia runs at 50 Hz. 60 Hz is the North American mains frequency."
+    },
+    {
+      "id": "slow-waves",
+      "type": "multiple",
+      "prompt": "Which statements about slow waves are correct? Select all that apply.",
+      "choices": [
+        { "id": "a", "text": "They are about 0.5 to 2 Hz." },
+        { "id": "b", "text": "They are large: over 75 µV peak to peak." },
+        { "id": "c", "text": "They are measured over the frontal area." },
+        { "id": "d", "text": "They are faster than alpha rhythm." }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "Slow waves are both slow (0.5 to 2 Hz) and large (over 75 µV peak to peak), measured frontally. Alpha (8 to 13 Hz) is much faster."
+    },
+    {
+      "id": "sampling",
+      "type": "true_false",
+      "prompt": "True or false: a channel needs a sampling rate well above the fastest activity it has to show.",
+      "correct": true,
+      "explanation": "True. That is why EEG and EMG are sampled at 256 Hz on STA's Level 2 studies, while oxygen saturation is sampled at only 4 Hz."
+    },
+    {
+      "id": "low-freq-filter",
+      "type": "single",
+      "prompt": "What does the low-frequency (high-pass) filter mainly remove?",
+      "choices": [
+        { "id": "a", "text": "Fast muscle noise" },
+        { "id": "b", "text": "Mains interference" },
+        { "id": "c", "text": "Very slow drift, such as sway from sweating" },
+        { "id": "d", "text": "Sleep spindles" }
+      ],
+      "correct": "c",
+      "explanation": "The low-frequency filter lets faster activity through and removes very slow drift. Fast noise is removed by the high-frequency filter, and mains by the notch filter."
+    }
+  ]
+}
