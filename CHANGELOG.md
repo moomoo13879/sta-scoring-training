@@ -2,6 +2,11 @@
 
 All notable changes. Dates are in Australian Eastern time.
 
+## [0.1.2] - 2026-12-16
+
+### Fixed
+- Submitting a quiz (or any result) gave a server error on new Supabase projects. Added migration `20261216000400_grant_service_role.sql` with explicit grants for the server role. The database policy tests no longer grant that role by default, and now check that it can write every learning record.
+
 ## [0.1.0] - 2026-12-16 (proof of concept)
 
 ### Added

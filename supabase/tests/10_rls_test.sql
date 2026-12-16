@@ -1,6 +1,5 @@
 -- Security policy tests. Each block raises an exception on failure.
 \set ON_ERROR_STOP on
-grant all on all tables in schema public to service_role;
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-00000000000a', 'admin@example.test',   '{"full_name":"Ada Admin"}'),
@@ -80,6 +79,23 @@ do $$ begin
     raise exception 'FAIL: anon can read profiles';
   exception when insufficient_privilege then null;
   end;
+end $$;
+reset role;
+
+-- the server (secret key) role can write every learning record, relying only
+-- on the grants in the migrations
+set role service_role;
+do $$ declare new_id uuid; begin
+  insert into public.quiz_attempts (user_id, quiz_slug, content_version, score, max_score, passed, pass_mark, responses)
+    values ('00000000-0000-0000-0000-00000000000b', 'q', 'v2', 7, 8, true, 80, '{}') returning id into new_id;
+  if new_id is null then raise exception 'FAIL: service_role could not insert quiz attempt'; end if;
+  insert into public.practical_attempts (user_id, exercise_slug, kind, content_version, epochs_compared, agreed, agreement_percent, kappa, learner_labels, confusion, discordant)
+    values ('00000000-0000-0000-0000-00000000000b', 'x', 'epoch_drill', 'v2', 5, 4, 80.0, 0.7, '[]', '{}', '[]');
+  insert into public.lesson_progress (user_id, module_slug, lesson_slug, content_version)
+    values ('00000000-0000-0000-0000-00000000000b', 'm', 'l', 'v1')
+    on conflict (user_id, module_slug, lesson_slug) do update set completed_at = now();
+  insert into public.audit_log (actor_id, action) values ('00000000-0000-0000-0000-00000000000a', 'test');
+  update public.profiles set full_name = 'Lee L. Learner' where email = 'learner1@example.test';
 end $$;
 reset role;
 \echo 'All RLS tests passed.'

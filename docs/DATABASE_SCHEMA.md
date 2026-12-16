@@ -11,6 +11,6 @@ Source of truth: `supabase/migrations/*.sql`. Summary:
 | `audit_log` | `actor_id`, `action`, `target_id`, `details`, `created_at` | Admins |
 | Storage `epoch-images` | `<exercise>/<item>.png` | No browser access; served by `/practice-image/...` |
 
-Rules: attempts are never updated or deleted by the app, and `content_version` records exactly which content was answered. Browser roles have `select` only.
+Rules: attempts are never updated or deleted by the app, and `content_version` records exactly which content was answered. Browser roles have `select` only. The server role (`service_role`, used with the secret key) is granted `select`, `insert`, `update` and `delete` explicitly in `20261216000400_grant_service_role.sql`, because newer Supabase projects no longer grant `public` tables to the Data API roles automatically. Every new table needs the same explicit grants.
 
 Helper functions: `current_app_role()`, `is_admin()` and `can_view_all_progress()`. They are `security definer` so that policies can check roles without recursion.
