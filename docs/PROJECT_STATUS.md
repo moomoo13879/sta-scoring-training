@@ -14,6 +14,7 @@ _Last updated: 16 Dec 2026_
 | Staging drill | 37 epochs (8 each of W, N2, N3 and REM; 5 of N1) | End-to-end run; images served only to signed-in users |
 | Manager view and CSV | Working | End-to-end test; learners get 403 on the export |
 | Security policies | Learners see only their own records | `npm run test:db` and end-to-end checks |
+| Server writes on hosted Supabase | Fixed in 0.1.2 (explicit `service_role` grants) | `npm run test:db` now fails without the grants with the same error seen in production |
 
 ## Not yet done (by design for the proof of concept)
 

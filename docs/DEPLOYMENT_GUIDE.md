@@ -3,7 +3,7 @@
 ## 1. Supabase
 
 1. Create a free account at supabase.com, then a project in region **Sydney (ap-southeast-2)**. The region cannot be changed later.
-2. Apply the schema: `npx supabase link --project-ref <ref>` then `npx supabase db push`.
+2. Apply the schema: `npx supabase link --project-ref <ref>` then `npx supabase db push`. (Or paste each file in `supabase/migrations/`, in order, into SQL Editor.) Include `20261216000400_grant_service_role.sql`: without it, saving any result fails with a server error.
 3. Auth > URL Configuration: Site URL = your Vercel address; add `https://<your-site>/**` to redirect URLs.
 4. Auth > Email Templates: copy `supabase/templates/confirmation.html`, `invite.html` and `recovery.html` into Confirm signup, Invite user and Reset password. They point links at `/auth/confirm`.
 5. Auth > Providers > Email: confirm email on; minimum password length 12.
