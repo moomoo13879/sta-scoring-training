@@ -283,13 +283,15 @@
       // },
 
       // Uncomment to customize email template
-      // Email links go to /auth/confirm (token-hash flow). Mirror these in the
-      // hosted project's Auth > Email Templates (see docs/DEPLOYMENT_GUIDE.md).
-      "template": {
-        "confirmation": { "subject": "Confirm your STA Scoring Training email", "content_path": "./supabase/templates/confirmation.html" },
-        "invite": { "subject": "You have been invited to STA Scoring Training", "content_path": "./supabase/templates/invite.html" },
-        "recovery": { "subject": "Reset your STA Scoring Training password", "content_path": "./supabase/templates/recovery.html" }
-      },
+      // Local development uses Supabase's DEFAULT email templates, the same as a
+      // hosted project without custom SMTP, so tests cover what users really get.
+      // Branded templates for when custom SMTP is set up: supabase/templates/*.html
+      // (see docs/DEPLOYMENT_GUIDE.md). To try them locally, uncomment:
+      // "template": {
+      //   "confirmation": { "subject": "Confirm your STA Scoring Training email", "content_path": "./supabase/templates/confirmation.html" },
+      //   "invite": { "subject": "You have been invited to STA Scoring Training", "content_path": "./supabase/templates/invite.html" },
+      //   "recovery": { "subject": "Reset your STA Scoring Training password", "content_path": "./supabase/templates/recovery.html" }
+      // },
 
       // Uncomment to customize notification email template
       // "notification": {

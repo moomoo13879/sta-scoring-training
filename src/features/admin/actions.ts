@@ -6,8 +6,9 @@ import { requireAdmin, type AppRole } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { audit } from "@/lib/audit";
 import { siteUrl } from "@/lib/site";
+import { makeTemporaryPassword } from "./password";
 
-export type AdminFormState = { error?: string; message?: string };
+export type AdminFormState = { error?: string; message?: string; tempPassword?: string };
 
 const roleSchema = z.enum(["super_admin", "training_admin", "trainer", "learner"]);
 
@@ -54,6 +55,7 @@ const inviteSchema = z.object({
   email: z.string().trim().toLowerCase().email("Enter a valid email address."),
   staffId: z.string().trim().max(40).optional().transform((v) => (v ? v : null)),
   role: roleSchema,
+  method: z.enum(["password", "email"]).default("password"),
 });
 
 export async function inviteUser(_prev: AdminFormState, form: FormData): Promise<AdminFormState> {
@@ -63,17 +65,36 @@ export async function inviteUser(_prev: AdminFormState, form: FormData): Promise
     email: form.get("email"),
     staffId: form.get("staffId") ?? undefined,
     role: form.get("role"),
+    method: form.get("method") ?? undefined,
   });
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Please check the form." };
-  const { fullName, email, staffId, role } = parsed.data;
+  const { fullName, email, staffId, role, method } = parsed.data;
   if (!canGrant(actor.role, role)) return { error: "Only a Super Administrator can invite another Super Administrator." };
 
   const db = createAdminClient();
-  const { data, error } = await db.auth.admin.inviteUserByEmail(email, {
-    data: { full_name: fullName },
-    redirectTo: `${siteUrl()}/auth/confirm?next=/set-password`,
-  });
-  if (error || !data.user) return { error: `Invite failed: ${error?.message ?? "unknown error"}` };
+  let tempPassword: string | null = null;
+  let created;
+  if (method === "password") {
+    // No email needed: the administrator passes the temporary password on in
+    // person, and the user must choose their own at first sign-in.
+    tempPassword = makeTemporaryPassword();
+    created = await db.auth.admin.createUser({
+      email,
+      password: tempPassword,
+      email_confirm: true,
+      user_metadata: { full_name: fullName },
+      app_metadata: { must_change_password: true },
+    });
+  } else {
+    created = await db.auth.admin.inviteUserByEmail(email, {
+      data: { full_name: fullName },
+      redirectTo: `${siteUrl()}/auth/confirm?next=/set-password`,
+    });
+  }
+  const { data, error } = created;
+  if (error || !data.user) {
+    return { error: `Could not create the account: ${error?.message ?? "unknown error"}` };
+  }
 
   // The sign-up trigger has created a pending profile; activate it with the chosen role.
   const { error: upErr } = await db
@@ -83,7 +104,13 @@ export async function inviteUser(_prev: AdminFormState, form: FormData): Promise
   if (upErr) {
     return { error: upErr.message.includes("staff_id") ? "That staff ID is already in use." : `Invite sent, but the profile could not be updated: ${upErr.message}` };
   }
-  await audit(actor.id, "user.invited", data.user.id, { role });
+  await audit(actor.id, "user.invited", data.user.id, { role, method });
   revalidatePath("/admin");
+  if (tempPassword) {
+    return {
+      message: `Account created for ${email}.`,
+      tempPassword,
+    };
+  }
   return { message: `Invitation sent to ${email}.` };
 }

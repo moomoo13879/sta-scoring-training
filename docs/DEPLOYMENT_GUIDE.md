@@ -5,9 +5,19 @@
 1. Create a free account at supabase.com, then a project in region **Sydney (ap-southeast-2)**. The region cannot be changed later.
 2. Apply the schema: `npx supabase link --project-ref <ref>` then `npx supabase db push`.
 3. Auth > URL Configuration: Site URL = your Vercel address; add `https://<your-site>/**` to redirect URLs.
-4. Auth > Email Templates: copy `supabase/templates/confirmation.html`, `invite.html` and `recovery.html` into Confirm signup, Invite user and Reset password. They point links at `/auth/confirm`.
+4. Email templates: **leave Supabase's defaults.** The app accepts the default links (`/auth/confirm` handles PKCE `?code=`, `?token_hash=` and invite fragments via `/auth/callback`).
 5. Auth > Providers > Email: confirm email on; minimum password length 12.
-6. Built-in email is rate-limited and meant for testing. It is fine for a one-person trial; set up custom SMTP before wider use.
+
+### Email without custom SMTP (trial)
+
+Supabase's built-in sender only delivers to members of your Supabase organisation's team, at about 2 emails an hour ([Supabase docs](https://supabase.com/docs/guides/auth/auth-smtp)). So for the trial:
+
+- Create staff accounts on the Administration page with **Create with a temporary password**. No email is sent; hand the password over in person. The user must choose their own password at first sign-in.
+- Self-registration and "forgot password" emails reach only Supabase team members until custom SMTP is set up.
+
+### Custom SMTP (before wider use)
+
+Use STA's Microsoft 365 SMTP or a transactional email service (Supabase lists Resend, AWS SES, Postmark, SendGrid, ZeptoMail and Brevo). Enter it in Auth > Emails > SMTP Settings, verify the sending domain, then optionally paste the branded templates from `supabase/templates/`.
 
 ## 2. Vercel
 

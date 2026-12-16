@@ -12,4 +12,5 @@ Each item was a deliberate shortcut. None is hidden in the code without a note.
 | 6 | Answer key from one scorer | Concordance scorers not yet recruited | Concordance series and majority key with ambiguity flags |
 | 7 | Database types are not generated; queries return untyped rows | Supabase type generation needs a hosted project | `supabase gen types` in CI |
 | 8 | Lesson HTML rendered with `dangerouslySetInnerHTML` | Content comes only from the reviewed repository | Sanitise once content comes from an editor |
+| 10 | No custom SMTP; trial accounts use admin-issued temporary passwords | Supabase's free sender only reaches team members | Microsoft 365 SMTP or a transactional email service |
 | 9 | Self-registration is enforced in the app; the Supabase sign-up API is still open | Pending accounts have no role and see nothing | Disable public sign-ups in Supabase, and create accounts through the server |

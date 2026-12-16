@@ -9,7 +9,7 @@ export default async function SetPasswordPage() {
   return (
     <Card>
       <h1 className="mb-2 text-xl font-semibold">Choose a password</h1>
-      <p className="mb-4 text-sm text-slate-600">Signed in as {user.email}.</p>
+      <p className="mb-4 text-sm text-slate-600">{user.mustChangePassword ? "Your account was set up with a temporary password. Choose your own to continue." : `Signed in as ${user.email}.`}</p>
       <SetPasswordForm />
     </Card>
   );

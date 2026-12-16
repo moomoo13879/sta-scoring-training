@@ -6,7 +6,7 @@ import { createServerClient } from "@supabase/ssr";
 // real permission checks happen in each page/action (src/lib/auth.ts) and in
 // the database (row-level security).
 
-const PUBLIC_PATHS = ["/login", "/register", "/auth/confirm", "/forgot-password"];
+const PUBLIC_PATHS = ["/login", "/register", "/auth/confirm", "/auth/callback", "/forgot-password"];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });

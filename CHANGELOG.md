@@ -2,6 +2,14 @@
 
 All notable changes. Dates are in Australian Eastern time.
 
+## [0.1.1] - 2026-12-16
+
+### Added
+- Administrators can create accounts with a temporary password (no email needed); the user must set their own password at first sign-in.
+
+### Fixed
+- Email links from Supabase's default templates now work: `/auth/confirm` accepts PKCE `?code=`, and invite links carrying tokens in the URL fragment are completed by the new `/auth/callback` page. Custom SMTP and custom templates are no longer required.
+
 ## [0.1.0] - 2026-12-16 (proof of concept)
 
 ### Added
