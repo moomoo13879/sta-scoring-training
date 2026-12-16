@@ -11,7 +11,9 @@
 
 ## Everyday tasks
 
-- **Invite** someone: Administration > Invite someone. They get an email to set a password, and their account is active straight away.
+- **Add** someone: Administration > Invite someone. Choose:
+  - *Create with a temporary password* (works without email set-up): note the password shown once and give it to the person in person or by phone. They choose their own at first sign-in.
+  - *Send an email invitation*: needs custom SMTP in Supabase (see DEPLOYMENT_GUIDE).
 - **Approve** a self-registration: Administration > Waiting for approval > choose role > Approve.
 - **Suspend** or reactivate: the link at the end of the person's row. Suspension signs them out.
 - **Export**: Download progress (CSV).

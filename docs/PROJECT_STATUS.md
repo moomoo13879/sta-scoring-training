@@ -17,7 +17,7 @@ _Last updated: 16 Dec 2026_
 
 ## Not yet done (by design for the proof of concept)
 
-- **Not hosted yet.** Needs Magnus's Supabase and Vercel accounts ([DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)).
+- **Hosted** at https://sta-scoring-training.vercel.app (Supabase, Vercel). **No custom SMTP yet**: Supabase's default sender reaches only Supabase team members, so trial accounts are created with temporary passwords.
 - **Airtable sync** is planned but not built; the CSV export covers reporting for the trial.
 - **MFA** is not enforced yet (planned for Stage 2).
 - **Admin content editor:** content is edited as files in `content/`.

@@ -30,3 +30,14 @@ describe("safeNextPath", () => {
     expect(safeNextPath(null)).toBe("/dashboard");
   });
 });
+
+describe("temporary passwords", async () => {
+  const { makeTemporaryPassword } = await import("@/features/admin/password");
+  it("are long enough, readable and different each time", () => {
+    const a = makeTemporaryPassword();
+    expect(a).toMatch(/^[a-zA-Z2-9]{4}(-[a-zA-Z2-9]{4}){3}$/);
+    expect(a.length).toBeGreaterThanOrEqual(12);
+    expect(a).not.toMatch(/[0O1lI]/);
+    expect(makeTemporaryPassword()).not.toBe(a);
+  });
+});

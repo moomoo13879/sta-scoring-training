@@ -9,17 +9,21 @@ export function sql(query: string): string {
   return execFileSync("psql", [DB_URL, "-tA", "-c", query], { encoding: "utf8" }).trim();
 }
 
-/** Finds the newest email to an address in the local Mailpit inbox and returns the first link to /auth/confirm. */
-export async function latestConfirmLink(to: string): Promise<string> {
+/**
+ * Finds the newest email to an address in the local Mailpit inbox and returns
+ * its action link. Works with Supabase's default templates (a /auth/v1/verify
+ * link) and with the custom ones (a direct /auth/confirm link).
+ */
+export async function latestConfirmLink(to: string, after = 0): Promise<string> {
   for (let i = 0; i < 20; i++) {
     const list = await (await fetch(`${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:${to}`)}`)).json();
-    const id = list.messages?.[0]?.ID;
-    if (id) {
-      const msg = await (await fetch(`${MAILPIT}/api/v1/message/${id}`)).json();
-      const m = String(msg.HTML).match(/href="([^"]*\/auth\/confirm[^"]*)"/);
+    const newest = list.messages?.[0];
+    if (newest && Date.parse(newest.Created) > after) {
+      const msg = await (await fetch(`${MAILPIT}/api/v1/message/${newest.ID}`)).json();
+      const m = String(msg.HTML).match(/href="([^"]*\/auth\/(?:v1\/verify|confirm)[^"]*)"/);
       if (m) return m[1].replace(/&amp;/g, "&");
     }
     await new Promise((r) => setTimeout(r, 500));
   }
-  throw new Error(`No confirmation email found for ${to}`);
+  throw new Error(`No email with a sign-in link found for ${to}`);
 }

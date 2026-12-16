@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createUserClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { safeNextPath, siteUrl } from "@/lib/site";
 import { MIN_PASSWORD_LENGTH, isAllowedSignupEmail, registerSchema } from "./validation";
 
@@ -63,8 +64,17 @@ export async function setPassword(_prev: FormState, form: FormData): Promise<For
   if (password !== confirm) return { error: "The two passwords do not match." };
 
   const supabase = await createUserClient();
-  const { error } = await supabase.auth.updateUser({ password });
-  if (error) return { error: "Your link may have expired. Request a new one from the login page." };
+  const { data, error } = await supabase.auth.updateUser({ password });
+  if (error) {
+    return {
+      error: error.message.toLowerCase().includes("different from the old")
+        ? "Choose a password different from your temporary one."
+        : "Your link may have expired. Request a new one from the login page.",
+    };
+  }
+  if (data.user?.app_metadata?.must_change_password) {
+    await createAdminClient().auth.admin.updateUserById(data.user.id, { app_metadata: { must_change_password: false } });
+  }
   redirect(safeNextPath(String(form.get("next") ?? ""), "/dashboard"));
 }
 

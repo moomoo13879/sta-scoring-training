@@ -2,7 +2,10 @@
 
 ## Accounts
 
-- **Invite** (admin page): creates the Supabase user, sends an invite email and sets the profile to Active with a role and optional staff ID.
+- **Admin-created** (admin page), two methods:
+  - *Temporary password*: `auth.admin.createUser` with a random 16-character password and `app_metadata.must_change_password = true`. `requireActiveUser` sends the user to `/set-password` until they change it; the flag is then cleared with the admin client. No email needed.
+  - *Email invite*: `auth.admin.inviteUserByEmail` (needs custom SMTP for non-team addresses).
+  Either way the profile is set to Active with a role and optional staff ID.
 - **Self-register** (`/register`): allowed only for domains in `ALLOWED_SIGNUP_DOMAINS`. The user confirms their email, then waits on `/pending` until an administrator approves and picks a role.
 - A database trigger (`handle_new_user`) creates a `profiles` row with status `pending` and no role for every new login.
 - Statuses: `pending`, `active`, `suspended` (signed out everywhere, blocked) and `archived`.
@@ -24,4 +27,10 @@
 
 ## Email links
 
-Every email link goes to `/auth/confirm?token_hash=...&type=...`, which verifies the token and redirects only to same-site paths. The hosted project's email templates must use this format ([DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)).
+Every email link ends at `/auth/confirm`, which accepts:
+
+- `?code=` (PKCE, Supabase default templates for sign-up and reset). It must be opened in the same browser that made the request; otherwise the user sees "link expired" on the login page.
+- `?token_hash=&type=` (the custom templates in `supabase/templates/`).
+- Neither: it redirects to `/auth/callback`, which reads `#access_token` (invite links) in the browser and sets the session.
+
+Redirects are limited to same-site paths. Local development uses the default templates too, so the end-to-end tests cover what hosted users receive.

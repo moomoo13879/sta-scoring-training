@@ -11,6 +11,8 @@ export type CurrentUser = {
   fullName: string;
   role: AppRole | null;
   status: AccountStatus;
+  /** Set when an administrator created the account with a temporary password. */
+  mustChangePassword: boolean;
 };
 
 /**
@@ -36,6 +38,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     fullName: profile.full_name,
     role: profile.role,
     status: profile.status,
+    mustChangePassword: auth.user.app_metadata?.must_change_password === true,
   };
 }
 
@@ -44,6 +47,7 @@ export async function requireActiveUser(): Promise<CurrentUser> {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
   if (user.status !== "active" || !user.role) redirect("/pending");
+  if (user.mustChangePassword) redirect("/set-password");
   return user;
 }
 
